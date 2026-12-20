@@ -1,3 +1,4 @@
+import PropTypes from 'prop-types';
 import './DragonBridge.css';
 
 // Traced from the alpha of City.png (1920×330).
@@ -11,6 +12,30 @@ const LIT_WINDOWS =
 
 // Reflection.png is City.png flipped at the waterline (y 330) and squashed to half height.
 const MIRROR_INTO_WATER = 'translate(0 12) scale(1 -0.5) translate(0 -330)';
+
+// A two-deck Han River tour boat, drawn up from its waterline at (0, 0), bow to the right.
+const BOAT_BODY = 'M0 -14 H156 L144 0 H8 Z M16 -30 H132 V-13 H16 Z M32 -40 H110 V-29 H32 Z M26 -44 H118 V-39 H26 Z';
+
+// Where each boat floats in the water; the far one is smaller and mirrored to sail right to left.
+const BOATS = [
+  { className: 'dragon-bridge__boat--far', transform: 'translate(0 36) scale(-0.65 0.65)' },
+  { className: 'dragon-bridge__boat--near', transform: 'translate(0 70)' },
+];
+
+function Boat({ className, transform }) {
+  return (
+    <g className={`dragon-bridge__boat ${className}`}>
+      <g transform={transform}>
+        <path className="dragon-bridge__boat-body" d={BOAT_BODY} />
+      </g>
+    </g>
+  );
+}
+
+Boat.propTypes = {
+  className: PropTypes.string.isRequired,
+  transform: PropTypes.string.isRequired,
+};
 
 function Flame() {
   return (
@@ -73,6 +98,11 @@ export default function DragonBridge() {
             height="193"
             mask="url(#dragon-bridge-reflection-shape)"
           />
+          <g className="dragon-bridge__boat-reflections">
+            {BOATS.map((boat) => (
+              <Boat key={boat.className} className={boat.className} transform={`${boat.transform} scale(1 -0.8)`} />
+            ))}
+          </g>
           <g className="dragon-bridge__lights" filter="url(#dragon-bridge-lights)">
             <g transform={MIRROR_INTO_WATER}>
               <path d={DRAGON_LEDS} />
@@ -81,6 +111,9 @@ export default function DragonBridge() {
             </g>
           </g>
         </g>
+        {BOATS.map((boat) => (
+          <Boat key={boat.className} {...boat} />
+        ))}
       </svg>
       <div className="dragon-bridge__glow" />
       <svg className="dragon-bridge__windows" viewBox="0 0 1920 330" aria-hidden="true">
