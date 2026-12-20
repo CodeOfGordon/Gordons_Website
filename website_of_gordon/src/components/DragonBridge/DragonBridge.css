@@ -3,7 +3,7 @@
 /* Positions are % of the scene: City.png (1920×330) on top of Reflection.png (1920×193). */
 .dragon-bridge {
   --fire-cycle: 8s;
-  --led-cycle: 40s;
+  --led-cycle: 60s;
 
   position: relative;
   width: 100vw;
@@ -118,23 +118,25 @@
   animation: led-color-cycle var(--led-cycle) ease-in-out infinite;
 }
 
-/* Like the real bridge: hold each colour (8s of every 10s), then fade to the next. */
+/* Like the real bridge: a slow blend around the colour wheel, so neighbours mix cleanly. */
 @keyframes led-color-cycle {
   0%,
-  20%,
   100% {
     color: #ffc94a;
   }
-  25%,
-  45% {
+  16.67% {
+    color: #ff8a3d;
+  }
+  33.33% {
     color: #ff4a4a;
   }
-  50%,
-  70% {
+  50% {
+    color: #a55bff;
+  }
+  66.67% {
     color: #3d7bff;
   }
-  75%,
-  95% {
+  83.33% {
     color: #3fe07a;
   }
 }
