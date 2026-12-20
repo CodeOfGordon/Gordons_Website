@@ -5,49 +5,8 @@ const DRAGON_LEDS =
   'M518 217 L520 198 L522 193 L524 192 L528 192 L542 199 L550 201 L564 201 L566 202 L572 202 L588 206 L594 209 L596 209 L614 220 L626 232 L632 241 L642 232 L648 228 L666 219 L668 219 L674 216 L696 210 L700 210 L708 208 L714 208 L716 207 L728 207 L730 206 L762 207 L764 208 L770 208 L782 211 L786 211 L812 219 L828 227 L830 229 L834 231 L836 231 L842 216 L850 201 L860 187 L876 171 L892 160 L902 155 L904 155 L910 152 L926 148 L932 148 L934 147 L948 147 L950 148 L956 148 L970 151 L974 153 L976 153 L998 164 L1006 170 L1018 181 L1028 193 L1034 202 L1044 222 L1048 234 L1052 231 L1074 220 L1076 220 L1082 217 L1106 211 L1118 210 L1120 209 L1130 209 L1132 208 L1156 208 L1158 209 L1176 210 L1204 216 L1216 221 L1218 221 L1234 229 L1246 238 L1248 237 L1253 231 L1260 225 L1267 220 L1286 210 L1296 207 L1301 204 L1301 200 L1296 197 L1285 194 L1279 191 L1278 190 L1282 187 L1287 188 L1298 189 L1306 187 L1312 184 L1322 181 L1331 181 L1338 183 L1341 185 L1355 186 L1361 183 L1369 180 L1377 178 L1382 183 L1386 189 L1386 191';
 const DECK_LEDS = 'M486 264 L614 264 M658 264 L820 264 M858 264 L1026 264 M1064 264 L1224 264 M1266 264 L1432 264';
 
-const WATERLINE = 330;
-// Relative streak length per bulb; 0 skips a bulb, so streaks bunch into clusters.
-const STREAK_LENGTHS = [1, 0.7, 0.9, 0, 0, 0, 0, 0.6, 0.85, 0.5, 0.75, 0, 0, 0, 0];
-
-// Points every `spacing` units along a traced "M x y L x y ..." path.
-function pointsAlong(path, spacing) {
-  const points = [];
-  for (const segment of path.split('M').filter(Boolean)) {
-    const corners = segment.split('L').map((pair) => pair.trim().split(' ').map(Number));
-    let distanceToNext = 0;
-    for (let i = 1; i < corners.length; i++) {
-      const [x0, y0] = corners[i - 1];
-      const [x1, y1] = corners[i];
-      const edgeLength = Math.hypot(x1 - x0, y1 - y0);
-      let distance = distanceToNext;
-      while (distance < edgeLength) {
-        const t = distance / edgeLength;
-        points.push([x0 + (x1 - x0) * t, y0 + (y1 - y0) * t]);
-        distance += spacing;
-      }
-      distanceToNext = distance - edgeLength;
-    }
-  }
-  return points;
-}
-
-// A vertical streak in the water under each light; higher lights throw longer streaks.
-function waterStreaks(path, spacing, patternOffset = 0) {
-  const streaks = [];
-  pointsAlong(path, spacing).forEach(([x, y], index) => {
-    const share = STREAK_LENGTHS[(index + patternOffset) % STREAK_LENGTHS.length];
-    if (share === 0) return;
-    const heightAboveWater = WATERLINE - y;
-    const top = 6 + heightAboveWater * 0.15;
-    const length = (20 + heightAboveWater * 0.7) * share;
-    streaks.push(`M${x.toFixed(1)} ${top.toFixed(1)} L${x.toFixed(1)} ${(top + length).toFixed(1)}`);
-  });
-  return streaks.join(' ');
-}
-
-const DRAGON_STREAKS = waterStreaks(DRAGON_LEDS, 13);
-// Offset so the blue clusters fall between the gold ones.
-const DECK_STREAKS = waterStreaks(DECK_LEDS, 13, 4);
+// Reflection.png is City.png flipped at the waterline (y 330) and squashed to half height.
+const MIRROR_INTO_WATER = 'translate(0 12) scale(1 -0.5) translate(0 -330)';
 
 function Flame() {
   return (
@@ -73,6 +32,7 @@ export default function DragonBridge() {
     <div className="dragon-bridge">
       <div className="dragon-bridge__skyline" role="img" aria-label="Illustration of Da Nang's Dragon Bridge" />
       <div className="dragon-bridge__reflection" />
+      <div className="dragon-bridge__glow" />
 
       <svg className="dragon-bridge__leds dragon-bridge__leds--dragon" viewBox="0 0 1920 330" aria-hidden="true">
         <path d={DRAGON_LEDS} />
@@ -81,8 +41,33 @@ export default function DragonBridge() {
         <path d={DECK_LEDS} />
       </svg>
       <svg className="dragon-bridge__water" viewBox="0 0 1920 193" aria-hidden="true">
-        <path d={DRAGON_STREAKS} />
-        <path className="dragon-bridge__water-deck" d={DECK_STREAKS} />
+        {/* Smear the mirrored lights down, ripple them sideways, then break them into vertical pillars. */}
+        <filter
+          id="dragon-bridge-water"
+          x="-5%"
+          y="-80%"
+          width="110%"
+          height="260%"
+          colorInterpolationFilters="sRGB"
+        >
+          <feGaussianBlur stdDeviation="2 22" />
+          <feComponentTransfer result="smear">
+            <feFuncA type="linear" slope="2.2" />
+          </feComponentTransfer>
+          <feTurbulence type="fractalNoise" baseFrequency="0.004 0.15" numOctaves="2" seed="4" />
+          {/* Pins the green channel at 0.5 so ripples only push sideways. */}
+          <feColorMatrix values="1 0 0 0 0  0 0 0 0 0.5  0 0 0 0 0  0 0 0 0 1" result="ripples" />
+          <feDisplacementMap in="smear" in2="ripples" scale="30" xChannelSelector="R" yChannelSelector="G" result="rippled" />
+          <feTurbulence type="fractalNoise" baseFrequency="0.035 0.002" seed="9" />
+          <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3 0 0 0 -0.7" result="pillars" />
+          <feComposite in="rippled" in2="pillars" operator="in" />
+        </filter>
+        <g filter="url(#dragon-bridge-water)">
+          <g transform={MIRROR_INTO_WATER}>
+            <path d={DRAGON_LEDS} />
+            <path className="dragon-bridge__water-deck" d={DECK_LEDS} />
+          </g>
+        </g>
       </svg>
 
       <svg className="dragon-fire__defs" aria-hidden="true">
