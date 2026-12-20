@@ -40,7 +40,14 @@ export default function DragonBridge() {
         <path d={DECK_LEDS} />
       </svg>
       <svg className="dragon-bridge__water" viewBox="0 0 1920 193" aria-hidden="true">
+        <filter id="dragon-bridge-water-shimmer" x="-5%" y="-90%" width="110%" height="280%">
+          <feGaussianBlur stdDeviation="1.5 22" />
+        </filter>
         <g transform={MIRROR_INTO_WATER}>
+          <g className="dragon-bridge__shimmer" filter="url(#dragon-bridge-water-shimmer)">
+            <path d={DRAGON_LEDS} />
+            <path className="dragon-bridge__water-deck" d={DECK_LEDS} />
+          </g>
           <path d={DRAGON_LEDS} />
           <path className="dragon-bridge__water-deck" d={DECK_LEDS} />
         </g>

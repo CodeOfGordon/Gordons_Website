@@ -38,9 +38,18 @@
 .dragon-bridge__water path {
   fill: none;
   stroke: currentColor;
-  stroke-width: 5;
+  stroke-width: 6;
   stroke-linecap: round;
   stroke-dasharray: 0 13; /* zero-length dashes with round caps draw round bulbs */
+}
+
+/* The mirror squashes bulbs to half height, so they start wider. */
+.dragon-bridge__water path {
+  stroke-width: 7;
+}
+
+.dragon-bridge__shimmer path {
+  stroke-width: 12;
 }
 
 .dragon-bridge__leds--dragon,
@@ -56,8 +65,8 @@
 .dragon-bridge__water {
   top: 63.1%;
   display: none;
-  opacity: 0.45;
-  filter: blur(0.12vw);
+  opacity: 0.9;
+  filter: blur(0.05vw);
 }
 
 :root[data-theme="dark"] .dragon-bridge__water {
@@ -65,7 +74,7 @@
 }
 
 :root[data-theme="dark"] .dragon-bridge__leds {
-  filter: drop-shadow(0 0 0.15vw currentColor) drop-shadow(0 0 0.45vw currentColor);
+  filter: drop-shadow(0 0 0.2vw currentColor) drop-shadow(0 0 0.7vw currentColor);
 }
 
 :root[data-theme="dark"] .dragon-bridge__leds--dragon,
@@ -106,7 +115,7 @@
 .dragon-fire--reflection {
   top: 78.6%;
   scale: 1 -0.5;
-  opacity: 0.6;
+  opacity: 0.8;
   filter: blur(0.1vw);
 }
 
