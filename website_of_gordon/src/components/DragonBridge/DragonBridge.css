@@ -4,8 +4,6 @@
 .dragon-bridge {
   --fire-cycle: 8s;
   --led-cycle: 24s;
-  --ripple-line: max(0.22vw, 1.5px);
-  --ripple-gap: max(0.2vw, 1.5px);
 
   position: relative;
   width: 100vw;
@@ -36,8 +34,7 @@
   pointer-events: none;
 }
 
-.dragon-bridge__leds path,
-.dragon-bridge__water path {
+.dragon-bridge__leds path {
   fill: none;
   stroke: currentColor;
   stroke-width: 6;
@@ -46,7 +43,10 @@
 }
 
 .dragon-bridge__water path {
-  stroke-width: 14;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 5;
+  stroke-linecap: round;
 }
 
 .dragon-bridge__leds--dragon,
@@ -62,18 +62,10 @@
 .dragon-bridge__water {
   top: 63.1%;
   display: none;
-  opacity: 0.9;
-  /* Reflected light breaks into horizontal ripple lines. */
-  -webkit-mask: repeating-linear-gradient(
-    to bottom,
-    #000 0 var(--ripple-line),
-    transparent var(--ripple-line) calc(var(--ripple-line) + var(--ripple-gap))
-  );
-  mask: repeating-linear-gradient(
-    to bottom,
-    #000 0 var(--ripple-line),
-    transparent var(--ripple-line) calc(var(--ripple-line) + var(--ripple-gap))
-  );
+  opacity: 0.85;
+  filter: blur(0.12vw);
+  -webkit-mask: linear-gradient(to bottom, #000 35%, transparent);
+  mask: linear-gradient(to bottom, #000 35%, transparent);
 }
 
 :root[data-theme="dark"] .dragon-bridge__water {
@@ -124,20 +116,6 @@
   scale: 1 -0.5;
   opacity: 0.8;
   filter: blur(0.1vw);
-}
-
-/* Doubled lines: this flame is squashed to half height. */
-.dragon-fire--reflection .dragon-fire__flame {
-  -webkit-mask: repeating-linear-gradient(
-    to bottom,
-    #000 0 calc(var(--ripple-line) * 2),
-    transparent calc(var(--ripple-line) * 2) calc((var(--ripple-line) + var(--ripple-gap)) * 2)
-  );
-  mask: repeating-linear-gradient(
-    to bottom,
-    #000 0 calc(var(--ripple-line) * 2),
-    transparent calc(var(--ripple-line) * 2) calc((var(--ripple-line) + var(--ripple-gap)) * 2)
-  );
 }
 
 .dragon-fire__flame {
