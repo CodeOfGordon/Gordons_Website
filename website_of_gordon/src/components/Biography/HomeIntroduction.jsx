@@ -43,7 +43,7 @@ export default function HomeIntroduction() {
               className="resume-wrapper"
               target="_blank"
               rel="noreferrer"
-              href="https://drive.google.com/file/d/1AZuH0TtcJ1zeRJwlqBP9MoFbTMO1GisN/view?usp=sharing"
+              href="https://drive.google.com/file/d/109ZBAW0FoRH3VPw5kNl8a5oYXqPh3ZEb/view?usp=sharing"
             >
               Resume
             </a>
