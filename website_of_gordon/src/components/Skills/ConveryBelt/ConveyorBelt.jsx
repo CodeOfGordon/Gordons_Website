@@ -5,7 +5,7 @@ export default function ConveyorBelt({ skills, direction = "belt-left", label })
   return (
     <div className={`conveyor-belt-wrapper ${direction}`}>
       <p className="belt-label basic-text">{label}</p>
-      <div className={`conveyor-belt ${direction}`}>
+      <div className={`conveyor-belt ${direction}`} style={{ "--belt-items": skills.length }}>
         {[...skills, ...skills].map((tech, index) => {
           const Icon = tech.icon;
           const duplicate = index >= skills.length;

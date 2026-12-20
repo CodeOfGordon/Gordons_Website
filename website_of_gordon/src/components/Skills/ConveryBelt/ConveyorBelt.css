@@ -36,7 +36,7 @@
   display: flex;
   gap: var(--belt-gap);
   width: max-content;
-  animation: scroll-left 20s linear infinite;
+  animation: scroll-left calc(var(--belt-items) * 1.6s) linear infinite; /* same speed however many skills */
   margin: 0 auto;
   box-sizing: border-box;
   will-change: transform;
@@ -44,7 +44,7 @@
 }
 
 .conveyor-belt.belt-right {
-  animation: scroll-right 20s linear infinite;
+  animation: scroll-right calc(var(--belt-items) * 1.6s) linear infinite;
 }
 
 @keyframes scroll-left {
@@ -86,7 +86,7 @@
   .conveyor-belt {
     --belt-gap: 1rem;
     --belt-half-gap: 0.5rem;
-    animation-duration: 30s;
+    animation-duration: calc(var(--belt-items) * 2.4s);
   }
 }
 
