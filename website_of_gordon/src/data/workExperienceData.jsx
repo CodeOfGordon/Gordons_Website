@@ -45,7 +45,7 @@ export const workExperience = [
   },
   {
     company: "Lifestyle Home Products",
-    role: "Data Analyst / IT Administrator",
+    role: "Software Developer / IT Administrator",
     period: "May 2025 – Aug 2025",
     location: "Remote",
     summary:
