@@ -25,7 +25,8 @@
 
 .dragon-bridge__leds,
 .dragon-bridge__water,
-.dragon-bridge__glow {
+.dragon-bridge__glow,
+.dragon-bridge__windows {
   position: absolute;
   top: 0;
   left: 0;
@@ -47,6 +48,24 @@
   fill: none;
   stroke: currentColor;
   stroke-width: 24;
+}
+
+.dragon-bridge__windows {
+  display: none;
+  filter: drop-shadow(0 0 0.25vw #ffb54a);
+}
+
+.dragon-bridge__windows path,
+.dragon-bridge__water .dragon-bridge__water-windows {
+  fill: #ffd27a;
+  stroke: #ffd27a;
+  stroke-width: 0;
+}
+
+/* Dimmer than the bridge so the city's reflection stays in the background. */
+.dragon-bridge__water .dragon-bridge__water-windows {
+  stroke-width: 2;
+  opacity: 0.55;
 }
 
 /* The lit bridge: gold body above the deck line (79.5%), blue deck below, bridge span only. */
@@ -78,7 +97,8 @@
 }
 
 :root[data-theme="dark"] .dragon-bridge__water,
-:root[data-theme="dark"] .dragon-bridge__glow {
+:root[data-theme="dark"] .dragon-bridge__glow,
+:root[data-theme="dark"] .dragon-bridge__windows {
   display: block;
 }
 
