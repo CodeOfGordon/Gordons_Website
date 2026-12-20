@@ -4,7 +4,7 @@
   display: flex;
   min-height: clamp(480px, 62vh, 680px);
   align-items: center;
-  background: #fff;
+  background: var(--page-bg);
 }
 
 .intro-flex {
@@ -46,7 +46,7 @@
 .intro-summary {
   max-width: 38ch;
   margin: 0;
-  color: #34495e;
+  color: var(--text-intro);
   font-size: clamp(1.15rem, 2vw, 1.45rem);
   line-height: 1.6;
 }
@@ -73,6 +73,10 @@
   box-shadow: none;
   border-radius: 8px;
   object-fit: contain;
+}
+
+:root[data-theme="dark"] #home-introduction-wrapper .icon-img--invert-at-night {
+  filter: invert(1);
 }
 
 .resume-wrapper {

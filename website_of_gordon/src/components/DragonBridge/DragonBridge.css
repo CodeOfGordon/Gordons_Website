@@ -1,0 +1,253 @@
+@import url('../../common.css');
+
+/* Positions are % of the scene: City.png (1920×330) on top of Reflection.png (1920×193). */
+.dragon-bridge {
+  --fire-cycle: 8s;
+  --led-cycle: 24s;
+
+  position: relative;
+  width: 100vw;
+}
+
+.dragon-bridge__skyline {
+  aspect-ratio: 1920 / 330;
+  background-color: var(--skyline);
+  -webkit-mask: url("/City.png") center / 100% 100% no-repeat;
+  mask: url("/City.png") center / 100% 100% no-repeat;
+}
+
+.dragon-bridge__reflection {
+  aspect-ratio: 1920 / 193;
+  background-color: var(--skyline-reflection);
+  -webkit-mask: url("/Reflection.png") center / 100% 100% no-repeat;
+  mask: url("/Reflection.png") center / 100% 100% no-repeat;
+}
+
+.dragon-bridge__leds,
+.dragon-bridge__water {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.dragon-bridge__leds path,
+.dragon-bridge__water path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 0 13; /* zero-length dashes with round caps draw round bulbs */
+}
+
+.dragon-bridge__leds--dragon,
+.dragon-bridge__water {
+  color: var(--led-color);
+}
+
+.dragon-bridge__leds--deck,
+.dragon-bridge__water-deck {
+  color: var(--led-deck-color);
+}
+
+.dragon-bridge__water {
+  top: 63.1%;
+  display: none;
+  opacity: 0.45;
+  filter: blur(0.12vw);
+}
+
+:root[data-theme="dark"] .dragon-bridge__water {
+  display: block;
+}
+
+:root[data-theme="dark"] .dragon-bridge__leds {
+  filter: drop-shadow(0 0 0.15vw currentColor) drop-shadow(0 0 0.45vw currentColor);
+}
+
+:root[data-theme="dark"] .dragon-bridge__leds--dragon,
+:root[data-theme="dark"] .dragon-bridge__water {
+  animation: led-color-cycle var(--led-cycle) ease-in-out infinite;
+}
+
+@keyframes led-color-cycle {
+  0%,
+  100% {
+    color: #ffc94a;
+  }
+  33% {
+    color: #3fe0d0;
+  }
+  66% {
+    color: #3d7bff;
+  }
+}
+
+.dragon-fire {
+  position: absolute;
+  z-index: 1;
+  top: 36.5%;
+  left: 72.3%;
+  display: none;
+  width: 7.8%;
+  aspect-ratio: 120 / 80;
+  translate: -3.3% -70%; /* puts the flame's mouth point (4, 56) on the snout */
+  transform-origin: 3.3% 70%;
+  pointer-events: none;
+}
+
+:root[data-theme="dark"] .dragon-fire {
+  display: block;
+}
+
+.dragon-fire--reflection {
+  top: 78.6%;
+  scale: 1 -0.5;
+  opacity: 0.6;
+  filter: blur(0.1vw);
+}
+
+.dragon-fire__flame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform-origin: 3.3% 70%;
+  opacity: 0;
+  animation: dragon-fire-burst var(--fire-cycle) ease-in-out infinite;
+}
+
+.dragon-fire__outer {
+  fill: #ff4d1a;
+  filter: url(#dragon-fire-soft-edge);
+}
+
+.dragon-fire__mid {
+  fill: #ffa51f;
+  filter: url(#dragon-fire-soft-middle);
+}
+
+.dragon-fire__core {
+  fill: #fff4c2;
+}
+
+.dragon-fire__glow {
+  position: absolute;
+  top: -10%;
+  left: -70%;
+  width: 150%;
+  height: 140%;
+  background: radial-gradient(closest-side, rgb(255 191 77 / 70%), rgb(255 115 31 / 28%) 50%, transparent);
+  opacity: 0;
+  animation: dragon-fire-glow var(--fire-cycle) ease-in-out infinite;
+}
+
+.dragon-fire__defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+/* Dark until 50%, burst, flicker, then fade out by 90%. */
+@keyframes dragon-fire-burst {
+  0%,
+  50% {
+    opacity: 0;
+    transform: scale(0.15, 0.3);
+  }
+  53% {
+    opacity: 1;
+    transform: scale(1.06, 1.08);
+  }
+  58% {
+    transform: scale(0.94, 0.96);
+  }
+  63% {
+    transform: scale(1.04, 1.02);
+  }
+  68% {
+    transform: scale(0.96, 1.05);
+  }
+  73% {
+    transform: scale(1.03, 0.95);
+  }
+  78% {
+    transform: scale(0.97, 1.03);
+  }
+  83% {
+    opacity: 1;
+    transform: scale(1.02, 0.98);
+  }
+  90%,
+  100% {
+    opacity: 0;
+    transform: scale(0.8, 0.7);
+  }
+}
+
+@keyframes dragon-fire-glow {
+  0%,
+  50% {
+    opacity: 0;
+  }
+  53%,
+  63%,
+  73% {
+    opacity: 1;
+  }
+  58%,
+  68%,
+  78% {
+    opacity: 0.8;
+  }
+  83% {
+    opacity: 0.9;
+  }
+  92%,
+  100% {
+    opacity: 0;
+  }
+}
+
+#More-info2 {
+  position: absolute;
+  z-index: 2;
+  top: 19%;
+  left: 88%;
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  translate: -50% -50%;
+}
+
+#info2-icon {
+  display: block;
+  width: clamp(18px, 2.6vw, 50px);
+  height: auto;
+  cursor: pointer;
+  opacity: 0.1;
+  transition: opacity 0.2s;
+}
+
+#More-info2:hover #info2-icon,
+#More-info2:focus-visible #info2-icon {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dragon-fire__flame,
+  .dragon-fire__glow,
+  .dragon-bridge__leds--dragon,
+  .dragon-bridge__water {
+    animation: none;
+  }
+
+  #info2-icon {
+    transition: none;
+  }
+}

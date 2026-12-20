@@ -34,7 +34,7 @@ export default function HomeIntroduction() {
               href="https://github.com/CodeOfGordon?tab=repositories"
             >
               <img
-                className="icon-img"
+                className="icon-img icon-img--invert-at-night"
                 alt="Github logo"
                 src="/home-introduction/GitHub_Invertocat_Logo 1.png"
               />

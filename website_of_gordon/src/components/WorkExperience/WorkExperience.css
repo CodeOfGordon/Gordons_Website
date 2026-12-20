@@ -37,7 +37,7 @@
   grid-template-columns: 150px minmax(0, 1fr);
   gap: clamp(1.5rem, 4vw, 4rem);
   padding: 2.5rem 0;
-  border-top: 1px solid color-mix(in srgb, var(--primary-color), #ffffff 20%);
+  border-top: 1px solid var(--border-entry);
 }
 
 .experience-entry:last-child {
@@ -69,6 +69,13 @@
   margin: 0;
   border-radius: 0;
   box-shadow: none;
+}
+
+:root[data-theme="dark"] .experience-entry__brand-link:not(.experience-entry__brand-link--dark) img {
+  padding: 0.5rem;
+  object-position: center;
+  background: var(--logo-chip);
+  border-radius: 10px;
 }
 
 .experience-entry__identity svg {
@@ -130,7 +137,7 @@
 .experience-entry__summary {
   max-width: 72ch;
   margin: 0;
-  color: #24384c;
+  color: var(--text-body);
   font-size: clamp(1.1rem, 2vw, 1.3rem);
   line-height: 1.65;
 }
@@ -145,7 +152,7 @@
 .demo-card {
   min-width: 0;
   overflow: hidden;
-  background: #f4f7fb;
+  background: var(--surface-raised);
   border-radius: 14px;
 }
 
@@ -155,7 +162,7 @@
   width: 100%;
   padding: 0;
   overflow: hidden;
-  background: #e8edf3;
+  background: var(--surface-media);
   border: 0;
   border-radius: 14px 14px 0 0;
   color: #ffffff;
@@ -222,7 +229,7 @@
   max-height: calc(100dvh - 2rem);
   padding: 0;
   overflow: auto;
-  background: #ffffff;
+  background: var(--surface-dialog);
   border: 0;
   border-radius: 16px;
   color: var(--font-primary-color);
@@ -264,7 +271,7 @@
   flex: 0 0 auto;
   place-items: center;
   padding: 0;
-  background: #edf2f7;
+  background: var(--surface-dialog-button);
   border: 0;
   border-radius: 50%;
   color: var(--font-primary-color);

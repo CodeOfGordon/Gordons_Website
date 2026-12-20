@@ -1,8 +1,8 @@
 @import url('../../common.css');
 
 #about-me-wrapper {
-  background-color: var(--secondary-color);
-  color: #172b3d;
+  background-color: var(--surface-about);
+  color: var(--text-about);
 }
 
 .about-me__layout {
@@ -36,7 +36,7 @@
 
 .about-me__facts {
   margin: 0;
-  border-top: 1px solid rgba(23, 43, 61, 0.28);
+  border-top: 1px solid var(--border-about);
 }
 
 .about-me__facts > div {
@@ -44,7 +44,7 @@
   grid-template-columns: minmax(7rem, 0.4fr) minmax(0, 1fr);
   gap: 1rem;
   padding: 1rem 0;
-  border-bottom: 1px solid rgba(23, 43, 61, 0.28);
+  border-bottom: 1px solid var(--border-about);
 }
 
 .about-me__facts dt {

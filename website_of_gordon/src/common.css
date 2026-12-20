@@ -6,22 +6,79 @@
     font-display: swap;
 }
 
-:root { 
+:root {
+    color-scheme: light;
+
     --font-primary: "Manrope", "Segoe UI", sans-serif;
     --font-header: "Manrope", "Segoe UI", sans-serif;
     --font-caroussel: "Manrope", "Segoe UI", sans-serif;
 
     --font-primary-color: #293f56;
     --font-secondary-color: #393939;
+    --text-body: #24384c;
+    --text-intro: #34495e;
+    --text-about: #172b3d;
+    --text-label: #40566c;
 
     --background-color: #FAFCFF;
+    --page-bg: #fff;
+    --nav-bg: color-mix(in srgb, #fff, transparent 8%);
+    --menu-bar-color: #333;
     --primary-color: #D0DBE7;
     --secondary-color: #89A5C2;
     --surface-soft: #EEF3F7;
+    --surface-about: #89A5C2;
+    --surface-raised: #f4f7fb;
+    --surface-media: #e8edf3;
+    --surface-image: #f7f9fc;
+    --surface-dialog: #ffffff;
+    --surface-dialog-button: #edf2f7;
+    --border-subtle: #c7d4e0;
+    --border-about: rgba(23, 43, 61, 0.28);
+    --border-entry: color-mix(in srgb, var(--primary-color), #ffffff 20%);
+    --logo-chip: transparent;
+
+    --skyline: #e0e5ea;
+    --skyline-reflection: #e5eaef;
+    --led-color: #c5cdd6;
+    --led-deck-color: #c5cdd6;
+
     --content-width: 1100px;
 
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
     --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --font-primary-color: #e6eef6;
+    --font-secondary-color: #a9b8c8;
+    --text-body: #c9d6e3;
+    --text-intro: #c9d6e3;
+    --text-about: #d5e1ec;
+    --text-label: #8fa3b8;
+
+    --page-bg: #0b1420;
+    --nav-bg: color-mix(in srgb, #0b1420, transparent 12%);
+    --menu-bar-color: #e6eef6;
+    --primary-color: #1f3247;
+    --surface-soft: #111d2b;
+    --surface-about: #16283a;
+    --surface-raised: #132131;
+    --surface-media: #0e1a27;
+    --surface-image: #e6ecf2;
+    --surface-dialog: #132131;
+    --surface-dialog-button: #1f3247;
+    --border-subtle: #23364a;
+    --border-about: rgba(213, 225, 236, 0.22);
+    --border-entry: #1c2c3e;
+    --logo-chip: #e6ecf2;
+
+    --skyline: #22354d;
+    --skyline-reflection: #1a2b40;
+    --led-color: #ffc94a;
+    --led-deck-color: #3d7bff;
 }
 
 * {

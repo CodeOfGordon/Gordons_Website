@@ -7,13 +7,13 @@
 .conveyor-belt-wrapper {
   margin: 0;
   padding: 1.5rem 0;
-  border-top: 1px solid #c7d4e0;
+  border-top: 1px solid var(--border-subtle);
   overflow: hidden;
   width: 100%;
 }
 
 .conveyor-belt-wrapper:last-child {
-  border-bottom: 1px solid #c7d4e0;
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .conveyor-belt-wrapper:focus-within .conveyor-belt,
@@ -23,7 +23,7 @@
 
 .belt-label {
   margin: 0 0 1rem;
-  color: #40566c;
+  color: var(--text-label);
   font-size: 0.82rem;
   font-weight: 750;
   letter-spacing: 0.06em;

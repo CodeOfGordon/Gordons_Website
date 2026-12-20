@@ -15,7 +15,7 @@ body, #App {
     width: 100%;
     font-family: var(--font-primary, Arial, sans-serif);
     color: var(--font-primary-color);
-    background: #fff;
+    background: var(--page-bg);
 }
 
 body {
@@ -24,7 +24,7 @@ body {
 
 /* Navbar */
 #navbar-wrapper {
-    background-color: color-mix(in srgb, #fff, transparent 8%);
+    background-color: var(--nav-bg);
     backdrop-filter: blur(12px);
     width: 100%;
     position: sticky;
@@ -41,6 +41,7 @@ body {
 
 .site-mark {
   flex: 0 0 auto;
+  margin-right: auto;
   color: var(--font-primary-color);
   font-size: 1rem;
   font-weight: 800;
@@ -81,16 +82,34 @@ body {
   background: none;
   border: none;
   cursor: pointer;
-  margin-left: auto;
   z-index: 101;
 }
 #hamburger .bar {
   width: 28px;
   height: 4px;
-  background: #333;
+  background: var(--menu-bar-color);
   margin: 4px 0;
   border-radius: 2px;
   transition: 0.3s;
+}
+
+#theme-toggle {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--font-primary-color);
+  font-size: 1.25rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+#theme-toggle:hover {
+  background: color-mix(in srgb, var(--primary-color), transparent 45%);
 }
 
 /* Responsive Navbar */
@@ -101,7 +120,7 @@ body {
     left: 0;
     width: 100vw;
     flex-direction: column;
-    background: #fff;
+    background: var(--page-bg);
     padding: 1rem 0;
     visibility: hidden;
     opacity: 0;
@@ -120,6 +139,7 @@ body {
   }
   #hamburger {
     display: flex;
+    order: 1;
   }
 }
 
@@ -128,55 +148,14 @@ body {
 
   #navbar,
   #hamburger .bar,
-  #info2-icon {
+  #theme-toggle {
     transition: none;
   }
 }
 
-/* Images */
-#city-image-container {
-  position: relative;
-  width: 100vw;
-  max-width: 100vw;
-  margin: 0 auto;
-}
-
-#city {
-  width: 100vw;
-  height: auto;
-  display: block;
-}
-
-#More-info2 {
-  position: absolute;
-  width: 15%;
-  height: 25%;
-  top: 40%;
-  left: 80%;
-  transform: translate(-50%, -50%);
-  z-index: 2;
-}
-
-#info2-icon {
-  width: inherit;
-  height: inherit;
-  cursor: pointer;
-  opacity: 0.1;
-  transition: opacity 0.2s;
-}
-
-#info2-icon:hover {
-  opacity: 1;
-}
-
-#reflection {
-  width: 100vw;
-  height: auto;
-  display: block;
-}
-
 @media (max-width: 700px) {
   #navbar-wrapper {
+    gap: 0.25rem;
     padding-inline: 1rem;
   }
 }
