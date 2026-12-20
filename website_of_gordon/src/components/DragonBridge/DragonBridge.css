@@ -16,15 +16,27 @@
   mask: url("/City.png") center / 100% 100% no-repeat;
 }
 
+.dragon-bridge__water {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: hidden; /* the light smear must not climb above the waterline */
+  pointer-events: none;
+}
+
+.dragon-bridge__water mask {
+  mask-type: alpha;
+}
+
 .dragon-bridge__reflection {
-  aspect-ratio: 1920 / 193;
-  background-color: var(--skyline-reflection);
-  -webkit-mask: url("/Reflection.png") center / 100% 100% no-repeat;
-  mask: url("/Reflection.png") center / 100% 100% no-repeat;
+  fill: var(--skyline-reflection);
+}
+
+.dragon-bridge__lights {
+  display: none;
 }
 
 .dragon-bridge__leds,
-.dragon-bridge__water,
 .dragon-bridge__glow,
 .dragon-bridge__windows {
   position: absolute;
@@ -90,13 +102,7 @@
   color: var(--led-deck-color);
 }
 
-.dragon-bridge__water {
-  top: 63.1%;
-  display: none;
-  overflow: hidden; /* the smear must not climb above the waterline */
-}
-
-:root[data-theme="dark"] .dragon-bridge__water,
+:root[data-theme="dark"] .dragon-bridge__lights,
 :root[data-theme="dark"] .dragon-bridge__glow,
 :root[data-theme="dark"] .dragon-bridge__windows {
   display: block;

@@ -35,7 +35,53 @@ export default function DragonBridge() {
   return (
     <div className="dragon-bridge">
       <div className="dragon-bridge__skyline" role="img" aria-label="Illustration of Da Nang's Dragon Bridge" />
-      <div className="dragon-bridge__reflection" />
+      <svg className="dragon-bridge__water" viewBox="0 0 1920 193" aria-hidden="true">
+        <mask id="dragon-bridge-reflection-shape">
+          <image id="dragon-bridge-reflection-image" href="/Reflection.png" width="1920" height="193" preserveAspectRatio="none" />
+          {/* Mirrored copies past both edges, so the ripple never drags in blank space. */}
+          <use href="#dragon-bridge-reflection-image" transform="matrix(-1 0 0 1 0 0)" />
+          <use href="#dragon-bridge-reflection-image" transform="matrix(-1 0 0 1 3840 0)" />
+        </mask>
+        <filter id="dragon-bridge-ripple" x="-5%" width="110%" colorInterpolationFilters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency="0.004 0.15" numOctaves="2" seed="4" />
+          {/* Pins the green channel at 0.5 so ripples only push sideways. */}
+          <feColorMatrix values="1 0 0 0 0  0 0 0 0 0.5  0 0 0 0 0  0 0 0 0 1" result="ripples" />
+          <feDisplacementMap in="SourceGraphic" in2="ripples" scale="30" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+        {/* Smear the mirrored lights down, then break them into vertical pillars. */}
+        <filter
+          id="dragon-bridge-lights"
+          x="-5%"
+          y="-80%"
+          width="110%"
+          height="260%"
+          colorInterpolationFilters="sRGB"
+        >
+          <feGaussianBlur stdDeviation="2 22" />
+          <feComponentTransfer result="smear">
+            <feFuncA type="linear" slope="2.2" />
+          </feComponentTransfer>
+          <feTurbulence type="fractalNoise" baseFrequency="0.035 0.002" seed="9" />
+          <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3 0 0 0 -0.7" result="pillars" />
+          <feComposite in="smear" in2="pillars" operator="in" />
+        </filter>
+        <g filter="url(#dragon-bridge-ripple)">
+          <rect
+            className="dragon-bridge__reflection"
+            x="-40"
+            width="2000"
+            height="193"
+            mask="url(#dragon-bridge-reflection-shape)"
+          />
+          <g className="dragon-bridge__lights" filter="url(#dragon-bridge-lights)">
+            <g transform={MIRROR_INTO_WATER}>
+              <path d={DRAGON_LEDS} />
+              <path className="dragon-bridge__water-deck" d={DECK_LEDS} />
+              <path className="dragon-bridge__water-windows" d={LIT_WINDOWS} />
+            </g>
+          </g>
+        </g>
+      </svg>
       <div className="dragon-bridge__glow" />
       <svg className="dragon-bridge__windows" viewBox="0 0 1920 330" aria-hidden="true">
         <path d={LIT_WINDOWS} />
@@ -47,37 +93,6 @@ export default function DragonBridge() {
       <svg className="dragon-bridge__leds dragon-bridge__leds--deck" viewBox="0 0 1920 330" aria-hidden="true">
         <path d={DECK_LEDS} />
       </svg>
-      <svg className="dragon-bridge__water" viewBox="0 0 1920 193" aria-hidden="true">
-        {/* Smear the mirrored lights down, ripple them sideways, then break them into vertical pillars. */}
-        <filter
-          id="dragon-bridge-water"
-          x="-5%"
-          y="-80%"
-          width="110%"
-          height="260%"
-          colorInterpolationFilters="sRGB"
-        >
-          <feGaussianBlur stdDeviation="2 22" />
-          <feComponentTransfer result="smear">
-            <feFuncA type="linear" slope="2.2" />
-          </feComponentTransfer>
-          <feTurbulence type="fractalNoise" baseFrequency="0.004 0.15" numOctaves="2" seed="4" />
-          {/* Pins the green channel at 0.5 so ripples only push sideways. */}
-          <feColorMatrix values="1 0 0 0 0  0 0 0 0 0.5  0 0 0 0 0  0 0 0 0 1" result="ripples" />
-          <feDisplacementMap in="smear" in2="ripples" scale="30" xChannelSelector="R" yChannelSelector="G" result="rippled" />
-          <feTurbulence type="fractalNoise" baseFrequency="0.035 0.002" seed="9" />
-          <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3 0 0 0 -0.7" result="pillars" />
-          <feComposite in="rippled" in2="pillars" operator="in" />
-        </filter>
-        <g filter="url(#dragon-bridge-water)">
-          <g transform={MIRROR_INTO_WATER}>
-            <path d={DRAGON_LEDS} />
-            <path className="dragon-bridge__water-deck" d={DECK_LEDS} />
-            <path className="dragon-bridge__water-windows" d={LIT_WINDOWS} />
-          </g>
-        </g>
-      </svg>
-
       <svg className="dragon-fire__defs" aria-hidden="true">
         <filter id="dragon-fire-soft-edge" x="-20%" y="-20%" width="140%" height="140%">
           <feGaussianBlur stdDeviation="3" />
