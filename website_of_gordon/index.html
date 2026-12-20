@@ -13,12 +13,23 @@
     <script>
       // Runs before first paint so a night visit never flashes white.
       (function () {
+        var NIGHT_STARTS_AT = 19;
+        var NIGHT_ENDS_AT = 7;
+        function isNightHour(hour) {
+          return hour >= NIGHT_STARTS_AT || hour < NIGHT_ENDS_AT;
+        }
+        console.assert(
+          isNightHour(19) && isNightHour(0) && isNightHour(6) && !isNightHour(7) && !isNightHour(18),
+          "isNightHour boundaries"
+        );
+
         var saved = null;
         try {
           saved = localStorage.getItem("theme");
         } catch (e) {}
-        var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-        var theme = saved === "dark" || saved === "light" ? saved : prefersDark ? "dark" : "light";
+        // The browser clock is already in the visitor's timezone.
+        var nightNow = isNightHour(new Date().getHours());
+        var theme = saved === "dark" || saved === "light" ? saved : nightNow ? "dark" : "light";
         document.documentElement.dataset.theme = theme;
         if (theme === "dark") {
           document.querySelector('meta[name="theme-color"]').content = "#0b1420";
