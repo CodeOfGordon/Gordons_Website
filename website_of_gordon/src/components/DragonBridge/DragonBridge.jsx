@@ -67,8 +67,8 @@ export default function DragonBridge() {
         id="More-info2"
         target="_blank"
         rel="noreferrer"
-        href="https://youindanang.com/dragon-bridge-da-nang-vietnam/"
-        aria-label="Learn more about Da Nang's Dragon Bridge"
+        href="https://www.vietnamairlines.com/hk/en/plan-book/travel/travel-guide/dragon-bridge-danang#3.-dragon-bridge-danang-fire-show:-all-you-need-to-know"
+        aria-label="Learn about the Dragon Bridge fire show"
       >
         <img id="info2-icon" alt="" src="/More-info2.png" />
       </a>
